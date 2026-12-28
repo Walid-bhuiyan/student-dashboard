@@ -9,51 +9,51 @@ export type studentObj = {
 
 export const studentArr: studentObj[] = [
     {
-        id: "230101",
+        id: "24-00101-1",
         name: "Ayesha Rahman",
         avatar: "/photos/ayesha.webp",
-        major: "Computer Science",
+        major: "Computer Science & Engineering",
         gpa: 3.92,
-        courses: ["Web Technologies", "Database"]
+        courses: ["Introduction to Database", "Software Engineering"]
     },
     {
-        id: "230102",
+        id: "24-00102-1",
         name: "Tanvir Hasan",
         avatar: "/photos/tanvir.webp",
-        major: "Software Engineering",
+        major: "Computer Network & Cyber Security",
         gpa: 3.45,
-        courses: ["Algorithms", "Web Technologies"]
+        courses: ["Data Communication", "Programming in Python"]
     },
     {
-        id: "230103",
+        id: "24-00103-1",
         name: "Nusrat Jahan",
         avatar: "/photos/nusrat.webp",
         major: "Data Science",
         gpa: 3.78,
-        courses: ["Statistics", "Machine Learning"]
+        courses: ["Computational Statistics & Probability", "Discrete Mathematics"]
     },
     {
-        id: "230104",
+        id: "24-00104-1",
         name: "Rafi Ahmed",
         avatar: "/photos/rafi.webp",
-        major: "Computer Science",
+        major: "Computer Science & Engineering",
         gpa: 3.1,
-        courses: ["Networks", "Database"]
+        courses: ["Data Structure", "Algorithms"]
     },
     {
-        id: "230105",
+        id: "24-00105-1",
         name: "Sakib Islam",
         avatar: "/photos/sakib.webp",
-        major: "Information Systems",
+        major: "Electrical and Electronic Engineering",
         gpa: 3.66,
-        courses: ["Database", "Statistics"]
+        courses: ["Electronic Devices", "Digital Logic and Circuits"]
     },
     {
-        id: "230106",
+        id: "24-00106-1",
         name: "Imran Kabir",
         avatar: "/photos/imran.webp",
-        major: "Software Engineering",
+        major: "Computer Engineering",
         gpa: 2.95,
-        courses: ["Algorithms", "Networks"]
+        courses: ["Computer Organization & Architecture", "Data Communication"]
     }
 ]

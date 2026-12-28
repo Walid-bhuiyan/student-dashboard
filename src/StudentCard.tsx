@@ -24,24 +24,30 @@ export default function StudentCard({ id, name, avatar, major, gpa, courses }: s
 
     return (
         <article className="studentCard">
-            <img className="photo" src={avatar} alt=""></img>
+            <div className="cardTop">
+                <img className="photo" src={avatar} alt=""></img>
 
-            <div className="info">
-                <h3>{name}</h3>
-                <p>{major}</p>
-                <p>Student ID {id}</p>
-                <div className="tags">
-                    {
-                        courses.map((c, index) => (
-                            <CourseTag key={index} courseName={c} color={getColor(c)}></CourseTag>
-                        ))
-                    }
+                <div className="info">
+                    <h3>{name}</h3>
+                    <p className="studentId">ID {id}</p>
+                    <p>{major}</p>
                 </div>
             </div>
 
             <div className="cardStats">
                 <StatBadge label="GPA" value={gpa.toFixed(2)}></StatBadge>
                 <StatBadge label="Courses" value={courses.length}></StatBadge>
+                {
+                    gpa >= 3.75 && <span className="deansList">Dean's List</span>
+                }
+            </div>
+
+            <div className="tags">
+                {
+                    courses.map((c, index) => (
+                        <CourseTag key={index} courseName={c} color={getColor(c)}></CourseTag>
+                    ))
+                }
             </div>
         </article>
     )

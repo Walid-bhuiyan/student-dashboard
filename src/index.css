@@ -9,7 +9,8 @@
   --marigold-soft: #f9d183;
   --sky: #d3e6f2;
 
-  --bg: #ffffff;
+  --bg: #f7f3f1;
+  --card: #ffffff;
   --input-bg: #ffffff;
   --text: #241a20;
   --text-soft: #5f535a;
@@ -32,13 +33,13 @@
   --size-text: 18px;
   --size-name: 23px;
   --size-heading: 32px;
-  --size-title: clamp(40px, 5.2vw, 72px);
+  --size-title: clamp(38px, 5vw, 60px);
 
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
   --space-4: 40px;
-  --gutter: max(20px, calc((100vw - 1280px) / 2), 4vw);
+  --radius: 14px;
 
   color-scheme: light;
 }

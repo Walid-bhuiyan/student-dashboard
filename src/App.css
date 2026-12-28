@@ -1,80 +1,69 @@
+/* ---------- page ---------- */
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-3) 64px;
+}
+
 /* ---------- header ---------- */
 .header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) calc(400px + var(--gutter));
+  grid-template-columns: minmax(0, 1fr) 42%;
+  background: var(--wine);
+  color: var(--on-wine);
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .headerText {
-  background: var(--wine);
-  color: var(--on-wine);
-  padding: var(--space-3) var(--space-4) var(--space-4) var(--gutter);
+  align-self: center;
+  padding: var(--space-4);
+}
+
+.header h1 {
+  font-size: var(--size-title);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  margin-top: var(--space-2);
+  font-size: 21px;
+  line-height: 1.35;
+  color: var(--on-wine-soft);
 }
 
 .header nav {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-3);
+  gap: 10px;
+  margin-top: var(--space-4);
 }
 
 .header nav a {
+  padding: 11px 20px 7px;
+  border: 1px solid var(--on-wine-soft);
+  border-radius: 30px;
   color: var(--on-wine);
-  padding: 10px 0;
-  text-underline-offset: 6px;
-  text-decoration-color: var(--on-wine-soft);
+  text-decoration: none;
 }
 
 .header nav a:hover {
-  text-decoration-color: var(--marigold);
-  text-decoration-thickness: 3px;
+  background: var(--marigold);
+  border-color: var(--marigold);
+  color: var(--wine);
 }
 
 .header :focus-visible {
   outline-color: var(--marigold);
 }
 
-.header h1 {
-  margin-top: 56px;
-  font-size: var(--size-title);
-  font-weight: 700;
-  font-stretch: 112%;
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.tagline {
-  margin-top: var(--space-1);
-  font-size: 21px;
-  color: var(--on-wine-soft);
-}
-
-.headerStats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) 48px;
-  margin-top: var(--space-4);
-}
-
-.headerStats .statLabel {
-  color: var(--on-wine-soft);
-}
-
-.headerStats .statValue {
-  font-size: 40px;
-}
-
-/* campus photo */
-.classPhoto {
-  position: relative;
-  min-height: 380px;
-  background: var(--marigold);
-}
-
-.classPhoto img {
-  position: absolute;
-  inset: 0;
+.campusPhoto {
+  display: block;
   width: 100%;
   height: 100%;
+  min-height: 320px;
   object-fit: cover;
   object-position: 75% 25%;
 }
@@ -87,49 +76,84 @@
 
 .statLabel {
   font-size: var(--size-small);
+  line-height: 1.3;
   color: var(--text-soft);
 }
 
 .statValue {
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 650;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- student list ---------- */
-.listArea {
-  padding: var(--space-4) var(--space-4) 64px var(--gutter);
+/* ---------- summary ---------- */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
 }
 
+.summary .statBadge {
+  justify-content: space-between;
+  padding: 20px var(--space-3) 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.summary .statValue {
+  margin-top: 4px;
+  font-size: 40px;
+}
+
+/* ---------- student list ---------- */
 h2 {
+  margin-top: 48px;
   font-size: var(--size-heading);
   font-weight: 700;
   line-height: 1.1;
 }
 
 .resultText {
-  margin-top: var(--space-3);
-  padding-bottom: var(--space-1);
   color: var(--text-soft);
-  border-bottom: 2px solid var(--text);
+}
+
+.studentGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-2);
 }
 
 /* ---------- student card ---------- */
 .studentCard {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr) auto auto;
-  gap: 0 var(--space-3);
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.2s;
+}
+
+.studentCard:hover {
+  border-color: var(--line-strong);
+}
+
+.cardTop {
+  display: flex;
+  gap: var(--space-2);
 }
 
 .photo {
-  display: block;
-  width: 96px;
-  height: 116px;
+  flex: none;
+  width: 92px;
+  height: 112px;
   object-fit: cover;
   object-position: top;
+  border-radius: 10px;
   background: var(--sky);
   transition: background 0.2s;
 }
@@ -145,15 +169,41 @@ h3 {
 }
 
 .info p {
+  line-height: 1.3;
   color: var(--text-soft);
-  line-height: 1.35;
+}
+
+.info .studentId {
+  margin-bottom: 4px;
+  color: var(--text);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardStats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-2) 0;
+  padding: 14px 0 8px;
+  border-block: 1px solid var(--line);
+}
+
+.deansList {
+  margin-left: auto;
+  padding: 6px 12px 2px;
+  border-radius: 20px;
+  background: var(--marigold);
+  color: var(--wine);
+  font-size: var(--size-small);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 10px;
 }
 
 .courseTag {
@@ -163,66 +213,59 @@ h3 {
   line-height: 1.4;
 }
 
-.cardStats {
-  display: flex;
-  gap: var(--space-3);
-}
-
 /* ---------- tablet ---------- */
-@media (max-width: 1240px) {
-  .header {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 1040px) {
+  .studentGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .headerText,
-  .listArea {
-    padding-inline: var(--gutter);
-  }
-
-  .header h1 {
-    margin-top: var(--space-4);
-  }
-
-  .classPhoto {
-    min-height: 300px;
+  .headerText {
+    padding: var(--space-4) var(--space-3);
   }
 }
 
 /* ---------- mobile ---------- */
 @media (max-width: 680px) {
-  .classPhoto {
-    min-height: 210px;
+  .page {
+    padding: 12px 12px 48px;
   }
 
-  .headerStats {
-    gap: var(--space-2) var(--space-3);
+  .header {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .headerStats .statValue {
-    font-size: 32px;
+  .headerText {
+    padding: var(--space-3) 20px;
   }
 
-  .studentCard {
-    grid-template-columns: 84px minmax(0, 1fr);
+  .header nav {
+    margin-top: var(--space-3);
+  }
+
+  .campusPhoto {
+    height: 200px;
+    min-height: 0;
+  }
+
+  .summary {
+    gap: var(--space-1);
+    margin-top: 12px;
+  }
+
+  .summary .statBadge {
+    padding: 14px 12px 8px;
+  }
+
+  .summary .statValue {
+    font-size: 30px;
+  }
+
+  h2 {
+    margin-top: var(--space-4);
+  }
+
+  .studentGrid {
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2);
-  }
-
-  .photo {
-    width: 84px;
-    height: 102px;
-  }
-
-  .cardStats {
-    grid-column: 1 / -1;
-  }
-
-  .cardStats .statBadge {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 8px;
-  }
-
-  .cardStats .statValue {
-    font-size: 23px;
   }
 }
