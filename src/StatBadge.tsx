@@ -1,3 +1,4 @@
+import PropTypes from "prop-types"
 
 interface statBadgeProps {
     label: string,
@@ -11,4 +12,9 @@ export default function StatBadge({ label, value }: statBadgeProps) {
             <span className="statValue">{value}</span>
         </div>
     )
+}
+
+StatBadge.propTypes = {
+    label: PropTypes.string.isRequired,
+    value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired
 }

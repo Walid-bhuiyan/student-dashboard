@@ -1,3 +1,4 @@
+import PropTypes from "prop-types"
 import CourseTag from "./CourseTag.tsx"
 import StatBadge from "./StatBadge.tsx"
 
@@ -44,4 +45,13 @@ export default function StudentCard({ id, name, avatar, major, gpa, courses }: s
             </div>
         </article>
     )
+}
+
+StudentCard.propTypes = {
+    id: PropTypes.string.isRequired,
+    name: PropTypes.string.isRequired,
+    avatar: PropTypes.string.isRequired,
+    major: PropTypes.string.isRequired,
+    gpa: PropTypes.number.isRequired,
+    courses: PropTypes.arrayOf(PropTypes.string).isRequired
 }

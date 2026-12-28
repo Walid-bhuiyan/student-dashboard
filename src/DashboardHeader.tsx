@@ -1,3 +1,4 @@
+import PropTypes from "prop-types"
 import StatBadge from "./StatBadge.tsx"
 import type { studentObj } from "./students.ts"
 
@@ -34,4 +35,10 @@ export default function DashboardHeader({ title, tagline, students }: dashboardH
             </div>
         </header>
     )
+}
+
+DashboardHeader.propTypes = {
+    title: PropTypes.string.isRequired,
+    tagline: PropTypes.string.isRequired,
+    students: PropTypes.array.isRequired
 }
