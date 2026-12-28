@@ -90,3 +90,33 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* dark mode: same names, darker colors */
+:root[data-theme="dark"] {
+  --wine: #3d1128;
+  --on-wine-soft: #d9b6c6;
+  --marigold: #d9992a;
+  --marigold-soft: #b97d1c;
+  --sky: #22323d;
+
+  --bg: #181216;
+  --card: #221a1f;
+  --input-bg: #141d23;
+  --text: #f4edf0;
+  --text-soft: #bfb0b8;
+  --line: #3b2f36;
+  --line-strong: #8d7d86;
+  --hover: #271d23;
+  --primary: #f0c3d6;
+  --primary-hover: #ffdcea;
+  --on-primary: #3d1128;
+  --danger: #ff9c8f;
+  --star-bg: #4a3512;
+
+  --tag-1: #263d4b;
+  --tag-2: #4a3817;
+  --tag-3: #4b2638;
+  --tag-4: #263f2c;
+
+  color-scheme: dark;
+}

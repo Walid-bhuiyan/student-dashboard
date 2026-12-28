@@ -485,3 +485,17 @@ input::placeholder {
   color: var(--marigold);
   font-weight: 600;
 }
+
+/* ---------- theme button ---------- */
+.themeButton {
+  padding: 11px 20px 7px;
+  background: none;
+  border: 1px solid var(--on-wine-soft);
+  border-radius: 30px;
+}
+
+.themeButton:hover {
+  background: var(--marigold);
+  border-color: var(--marigold);
+  color: var(--wine);
+}
