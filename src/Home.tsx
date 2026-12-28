@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react"
 import DashboardHeader from "./DashboardHeader.tsx"
 import LoadingSpinner from "./LoadingSpinner.tsx"
+import SearchBar from "./SearchBar.tsx"
+import SortControls from "./SortControls.tsx"
 import StatBadge from "./StatBadge.tsx"
 import StudentCard from "./StudentCard.tsx"
 import { studentArr } from "./students.ts"
@@ -10,6 +12,8 @@ export default function Home() {
 
     let [students, setStudents] = useState<studentObj[]>([])
     let [loading, setLoading] = useState<boolean>(true)
+    let [query, setQuery] = useState<string>("")
+    let [sortBy, setSortBy] = useState<string>("default")
 
     // simulated api call: the data comes after 1.5 seconds
     useEffect(() => {
@@ -20,6 +24,30 @@ export default function Home() {
 
         return () => clearTimeout(timer)
     }, [])
+
+    const text = query.trim().toLowerCase()
+
+    const shownStudents = students.filter((s) =>
+        s.name.toLowerCase().includes(text) || s.major.toLowerCase().includes(text)
+    )
+
+    if (sortBy === "name") {
+        shownStudents.sort((a, b) => a.name.localeCompare(b.name))
+    }
+    if (sortBy === "gpa") {
+        shownStudents.sort((a, b) => b.gpa - a.gpa)
+    }
+
+    const count = shownStudents.length
+
+    // browser tab title, updated when the number of shown students changes
+    useEffect(() => {
+        if (loading) {
+            document.title = "Dashboard — Loading"
+        } else {
+            document.title = `Dashboard — ${count} ${count === 1 ? "Student" : "Students"}`
+        }
+    }, [count, loading])
 
     let total = 0
     students.forEach((s) => { total = total + s.gpa })
@@ -47,11 +75,20 @@ export default function Home() {
 
                         <main id="students">
                             <h2>Student list</h2>
-                            <p className="resultText">Showing {students.length} students</p>
+
+                            <div className="tools">
+                                <SearchBar query={query} onSearch={setQuery}></SearchBar>
+                                <SortControls sortBy={sortBy} onSort={setSortBy}></SortControls>
+                            </div>
+
+                            <p className="resultText" role="status">
+                                Showing {count} of {students.length} students
+                                {text !== "" && <> for “{query.trim()}”</>}
+                            </p>
 
                             <div className="studentGrid">
                                 {
-                                    students.map((s) => (
+                                    shownStudents.map((s) => (
                                         <StudentCard
                                             key={s.id}
                                             id={s.id}
@@ -64,6 +101,16 @@ export default function Home() {
                                     ))
                                 }
                             </div>
+
+                            {
+                                (count === 0) && (
+                                    <div className="empty">
+                                        <h3>No student found</h3>
+                                        <p>Check the spelling, or try a shorter word like “data”.</p>
+                                        <button className="button" onClick={() => setQuery("")}>Show all students</button>
+                                    </div>
+                                )
+                            }
                         </main>
                     </>
                 )
