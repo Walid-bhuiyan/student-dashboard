@@ -21,6 +21,7 @@ export default function DashboardHeader({ title, tagline }: dashboardHeaderProps
 
                 <nav>
                     <a href="#summary">Summary</a>
+                    <a href="#add">Add a student</a>
                     <a href="#students">Student list</a>
                     <button className="themeButton" onClick={toggleTheme}>
                         {theme === "light" ? "Switch to dark mode" : "Switch to light mode"}

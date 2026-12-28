@@ -544,3 +544,114 @@ input::placeholder {
 .confirm .button {
   flex: 1;
 }
+
+/* ---------- add student form ---------- */
+.addForm {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.addForm h2 {
+  margin-top: 0;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-3);
+}
+
+.field:last-child {
+  grid-column: 1 / -1;
+}
+
+.field {
+  margin-top: 18px;
+}
+
+.hint {
+  color: var(--text-soft);
+  font-size: var(--size-small);
+  margin-bottom: 4px;
+}
+
+.field.wrong input {
+  border: 2px solid var(--danger);
+}
+
+.error {
+  margin-top: 6px;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.primary {
+  min-height: 54px;
+  padding-inline: 32px;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.addForm .primary {
+  margin-top: var(--space-3);
+}
+
+/* ---------- success message ---------- */
+.notification {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-3);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(440px, calc(100vw - 40px));
+  padding: 16px 20px 12px;
+  background: var(--marigold);
+  color: #241a20;
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.28);
+  transform: translateX(-50%);
+  animation: slideUp 0.25s ease-out;
+}
+
+.notification strong {
+  font-size: 21px;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 24px);
+  }
+}
+
+@media (max-width: 680px) {
+  .addForm {
+    margin-top: 12px;
+    padding: 20px;
+  }
+
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .primary {
+    width: 100%;
+  }
+}

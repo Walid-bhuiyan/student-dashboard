@@ -10,6 +10,7 @@ type studentContextType = {
     setSortBy: (sortBy: string) => void,
     favorites: string[],
     toggleFavorite: (id: string) => void,
+    addStudent: (student: studentObj) => void,
     removeStudent: (id: string) => void
 }
 

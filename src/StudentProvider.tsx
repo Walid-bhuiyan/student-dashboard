@@ -47,6 +47,13 @@ export default function StudentProvider({ children }: studentProviderProps) {
         }
     }
 
+    // the new student goes first, and search and sort are reset, so the user can see it
+    function addStudent(student: studentObj) {
+        setStudents([student, ...students])
+        setQuery("")
+        setSortBy("default")
+    }
+
     function removeStudent(id: string) {
         setStudents(students.filter((s) => s.id !== id))
         setFavorites(favorites.filter((f) => f !== id))
@@ -55,7 +62,7 @@ export default function StudentProvider({ children }: studentProviderProps) {
     return (
         <StudentContext.Provider value={{
             students, loading, query, setQuery, sortBy, setSortBy,
-            favorites, toggleFavorite, removeStudent
+            favorites, toggleFavorite, addStudent, removeStudent
         }}>
             {children}
         </StudentContext.Provider>

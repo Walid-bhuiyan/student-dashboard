@@ -1,4 +1,5 @@
 import { useContext, useEffect } from "react"
+import AddStudentForm from "./AddStudentForm.tsx"
 import DashboardHeader from "./DashboardHeader.tsx"
 import LoadingSpinner from "./LoadingSpinner.tsx"
 import SearchBar from "./SearchBar.tsx"
@@ -45,7 +46,7 @@ export default function Home() {
         <div className="page">
             <DashboardHeader
                 title="Student Dashboard"
-                tagline="Find a student and mark your favorites."
+                tagline="Find a student, mark your favorites, or add someone new."
             ></DashboardHeader>
 
             {
@@ -57,6 +58,10 @@ export default function Home() {
                             <StatBadge label="Students" value={students.length}></StatBadge>
                             <StatBadge label="Average GPA" value={average}></StatBadge>
                             <StatBadge label="Dean's List" value={deansList.length}></StatBadge>
+                        </section>
+
+                        <section id="add" aria-label="Add a student">
+                            <AddStudentForm></AddStudentForm>
                         </section>
 
                         <main id="students">
@@ -102,6 +107,7 @@ export default function Home() {
                                 (students.length === 0) && (
                                     <div className="empty">
                                         <h3>The list is empty</h3>
+                                        <p>Use the “Add a student” form to add the first one.</p>
                                     </div>
                                 )
                             }
