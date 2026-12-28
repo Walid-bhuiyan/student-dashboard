@@ -2,10 +2,11 @@ import PropTypes from "prop-types"
 
 interface dashboardHeaderProps {
     title: string,
-    tagline: string
+    tagline: string,
+    favoriteCount: number
 }
 
-export default function DashboardHeader({ title, tagline }: dashboardHeaderProps) {
+export default function DashboardHeader({ title, tagline, favoriteCount }: dashboardHeaderProps) {
     return (
         <header className="header">
             <div className="headerText">
@@ -15,6 +16,7 @@ export default function DashboardHeader({ title, tagline }: dashboardHeaderProps
                 <nav>
                     <a href="#summary">Summary</a>
                     <a href="#students">Student list</a>
+                    <span className="favoriteCount">Favorites: {favoriteCount}</span>
                 </nav>
             </div>
 
@@ -25,5 +27,6 @@ export default function DashboardHeader({ title, tagline }: dashboardHeaderProps
 
 DashboardHeader.propTypes = {
     title: PropTypes.string.isRequired,
-    tagline: PropTypes.string.isRequired
+    tagline: PropTypes.string.isRequired,
+    favoriteCount: PropTypes.number.isRequired
 }

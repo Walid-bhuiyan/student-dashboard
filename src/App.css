@@ -437,3 +437,51 @@ input::placeholder {
     padding-inline: 6px;
   }
 }
+
+/* ---------- favorite button ---------- */
+.actions {
+  display: flex;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.favorite {
+  flex: 1;
+  padding-inline: 8px;
+}
+
+.favorite svg {
+  width: 20px;
+  height: 20px;
+  margin-top: -4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.favorite.on {
+  background: var(--star-bg);
+  border-color: var(--marigold);
+  font-weight: 600;
+}
+
+.favorite.on svg {
+  fill: var(--marigold);
+  animation: pop 0.25s ease-out;
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+.favoriteCount {
+  align-self: center;
+  margin-left: var(--space-1);
+  padding-top: 4px;
+  color: var(--marigold);
+  font-weight: 600;
+}

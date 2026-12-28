@@ -14,6 +14,7 @@ export default function Home() {
     let [loading, setLoading] = useState<boolean>(true)
     let [query, setQuery] = useState<string>("")
     let [sortBy, setSortBy] = useState<string>("default")
+    let [favorites, setFavorites] = useState<string[]>([])
 
     // simulated api call: the data comes after 1.5 seconds
     useEffect(() => {
@@ -49,6 +50,14 @@ export default function Home() {
         }
     }, [count, loading])
 
+    function toggleFavorite(id: string) {
+        if (favorites.includes(id)) {
+            setFavorites(favorites.filter((f) => f !== id))
+        } else {
+            setFavorites([...favorites, id])
+        }
+    }
+
     let total = 0
     students.forEach((s) => { total = total + s.gpa })
     const average = students.length > 0 ? (total / students.length).toFixed(2) : "–"
@@ -59,7 +68,8 @@ export default function Home() {
         <div className="page">
             <DashboardHeader
                 title="Student Dashboard"
-                tagline="See every student, their courses and their GPA."
+                tagline="Find a student and mark your favorites."
+                favoriteCount={favorites.length}
             ></DashboardHeader>
 
             {
@@ -97,6 +107,8 @@ export default function Home() {
                                             major={s.major}
                                             gpa={s.gpa}
                                             courses={s.courses}
+                                            startFavorite={favorites.includes(s.id)}
+                                            onToggleFavorite={toggleFavorite}
                                         ></StudentCard>
                                     ))
                                 }
