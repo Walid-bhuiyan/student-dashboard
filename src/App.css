@@ -1,0 +1,98 @@
+/* ---------- header ---------- */
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(400px + var(--gutter));
+}
+
+.headerText {
+  background: var(--wine);
+  color: var(--on-wine);
+  padding: var(--space-3) var(--space-4) var(--space-4) var(--gutter);
+}
+
+.header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+.header nav a {
+  color: var(--on-wine);
+  padding: 10px 0;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--on-wine-soft);
+}
+
+.header nav a:hover {
+  text-decoration-color: var(--marigold);
+  text-decoration-thickness: 3px;
+}
+
+.header :focus-visible {
+  outline-color: var(--marigold);
+}
+
+.header h1 {
+  margin-top: 56px;
+  font-size: var(--size-title);
+  font-weight: 700;
+  font-stretch: 112%;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  margin-top: var(--space-1);
+  font-size: 21px;
+  color: var(--on-wine-soft);
+}
+
+.headerStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) 48px;
+  margin-top: var(--space-4);
+}
+
+.headerStats .statLabel {
+  color: var(--on-wine-soft);
+}
+
+.headerStats .statValue {
+  font-size: 40px;
+}
+
+/* campus photo */
+.classPhoto {
+  position: relative;
+  min-height: 380px;
+  background: var(--marigold);
+}
+
+.classPhoto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 75% 25%;
+}
+
+/* ---------- stat badge ---------- */
+.statBadge {
+  display: flex;
+  flex-direction: column;
+}
+
+.statLabel {
+  font-size: var(--size-small);
+  color: var(--text-soft);
+}
+
+.statValue {
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}

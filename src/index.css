@@ -1,0 +1,91 @@
+@import url("https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&display=swap");
+
+/* design tokens: every color, font size and space in App.css comes from here */
+:root {
+  --wine: #5a1a3a;
+  --on-wine: #ffffff;
+  --on-wine-soft: #ecd3de;
+  --marigold: #f4b43a;
+  --marigold-soft: #f9d183;
+  --sky: #d3e6f2;
+
+  --bg: #ffffff;
+  --input-bg: #ffffff;
+  --text: #241a20;
+  --text-soft: #5f535a;
+  --line: #ddd5d9;
+  --line-strong: #85777f;
+  --hover: #f6f1f3;
+  --primary: #5a1a3a;
+  --primary-hover: #7a2850;
+  --on-primary: #ffffff;
+  --danger: #b3261e;
+  --star-bg: #fdecc4;
+
+  --tag-1: #dcebf4;
+  --tag-2: #fbe6bb;
+  --tag-3: #f3dbe5;
+  --tag-4: #dbeadd;
+
+  --font: 'Anek Bangla', 'Segoe UI', system-ui, sans-serif;
+  --size-small: 16px;
+  --size-text: 18px;
+  --size-name: 23px;
+  --size-heading: 32px;
+  --size-title: clamp(40px, 5.2vw, 72px);
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --gutter: max(20px, calc((100vw - 1280px) / 2), 4vw);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--size-text)/1.45 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
