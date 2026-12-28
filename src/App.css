@@ -96,3 +96,74 @@
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------- student list ---------- */
+.listArea {
+  padding: var(--space-4) var(--space-4) 64px var(--gutter);
+}
+
+h2 {
+  font-size: var(--size-heading);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.resultText {
+  margin-top: var(--space-3);
+  padding-bottom: var(--space-1);
+  color: var(--text-soft);
+  border-bottom: 2px solid var(--text);
+}
+
+/* ---------- student card ---------- */
+.studentCard {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto auto;
+  gap: 0 var(--space-3);
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.photo {
+  display: block;
+  width: 96px;
+  height: 116px;
+  object-fit: cover;
+  object-position: top;
+  background: var(--sky);
+  transition: background 0.2s;
+}
+
+.studentCard:hover .photo {
+  background: var(--marigold);
+}
+
+h3 {
+  font-size: var(--size-name);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.info p {
+  color: var(--text-soft);
+  line-height: 1.35;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.courseTag {
+  padding: 4px 10px 1px;
+  border-radius: 20px;
+  font-size: var(--size-small);
+  line-height: 1.4;
+}
+
+.cardStats {
+  display: flex;
+  gap: var(--space-3);
+}
