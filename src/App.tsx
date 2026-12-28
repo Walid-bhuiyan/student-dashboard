@@ -1,11 +1,14 @@
 import './App.css'
 import Home from './Home.tsx'
+import StudentProvider from './StudentProvider.tsx'
 import ThemeProvider from './ThemeProvider.tsx'
 
 function App() {
   return (
     <ThemeProvider>
-      <Home></Home>
+      <StudentProvider>
+        <Home></Home>
+      </StudentProvider>
     </ThemeProvider>
   )
 }

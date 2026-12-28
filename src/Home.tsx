@@ -1,30 +1,15 @@
-import { useEffect, useState } from "react"
+import { useContext, useEffect } from "react"
 import DashboardHeader from "./DashboardHeader.tsx"
 import LoadingSpinner from "./LoadingSpinner.tsx"
 import SearchBar from "./SearchBar.tsx"
 import SortControls from "./SortControls.tsx"
 import StatBadge from "./StatBadge.tsx"
 import StudentCard from "./StudentCard.tsx"
-import { studentArr } from "./students.ts"
-import type { studentObj } from "./students.ts"
+import { StudentContext } from "./StudentContext.tsx"
 
 export default function Home() {
 
-    let [students, setStudents] = useState<studentObj[]>([])
-    let [loading, setLoading] = useState<boolean>(true)
-    let [query, setQuery] = useState<string>("")
-    let [sortBy, setSortBy] = useState<string>("default")
-    let [favorites, setFavorites] = useState<string[]>([])
-
-    // simulated api call: the data comes after 1.5 seconds
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            setStudents(studentArr)
-            setLoading(false)
-        }, 1500)
-
-        return () => clearTimeout(timer)
-    }, [])
+    const { students, loading, query, setQuery, sortBy } = useContext(StudentContext)
 
     const text = query.trim().toLowerCase()
 
@@ -50,14 +35,6 @@ export default function Home() {
         }
     }, [count, loading])
 
-    function toggleFavorite(id: string) {
-        if (favorites.includes(id)) {
-            setFavorites(favorites.filter((f) => f !== id))
-        } else {
-            setFavorites([...favorites, id])
-        }
-    }
-
     let total = 0
     students.forEach((s) => { total = total + s.gpa })
     const average = students.length > 0 ? (total / students.length).toFixed(2) : "–"
@@ -69,7 +46,6 @@ export default function Home() {
             <DashboardHeader
                 title="Student Dashboard"
                 tagline="Find a student and mark your favorites."
-                favoriteCount={favorites.length}
             ></DashboardHeader>
 
             {
@@ -87,8 +63,8 @@ export default function Home() {
                             <h2>Student list</h2>
 
                             <div className="tools">
-                                <SearchBar query={query} onSearch={setQuery}></SearchBar>
-                                <SortControls sortBy={sortBy} onSort={setSortBy}></SortControls>
+                                <SearchBar></SearchBar>
+                                <SortControls></SortControls>
                             </div>
 
                             <p className="resultText" role="status">
@@ -107,19 +83,25 @@ export default function Home() {
                                             major={s.major}
                                             gpa={s.gpa}
                                             courses={s.courses}
-                                            startFavorite={favorites.includes(s.id)}
-                                            onToggleFavorite={toggleFavorite}
                                         ></StudentCard>
                                     ))
                                 }
                             </div>
 
                             {
-                                (count === 0) && (
+                                (count === 0 && text !== "") && (
                                     <div className="empty">
                                         <h3>No student found</h3>
                                         <p>Check the spelling, or try a shorter word like “data”.</p>
                                         <button className="button" onClick={() => setQuery("")}>Show all students</button>
+                                    </div>
+                                )
+                            }
+
+                            {
+                                (students.length === 0) && (
+                                    <div className="empty">
+                                        <h3>The list is empty</h3>
                                     </div>
                                 )
                             }

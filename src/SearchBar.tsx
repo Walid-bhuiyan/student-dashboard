@@ -1,11 +1,10 @@
-import PropTypes from "prop-types"
+import { useContext } from "react"
+import { StudentContext } from "./StudentContext.tsx"
 
-interface searchBarProps {
-    query: string,
-    onSearch: (query: string) => void
-}
+export default function SearchBar() {
 
-export default function SearchBar({ query, onSearch }: searchBarProps) {
+    const { query, setQuery } = useContext(StudentContext)
+
     return (
         <div className="searchBar">
             <label htmlFor="search">Find a student</label>
@@ -16,19 +15,14 @@ export default function SearchBar({ query, onSearch }: searchBarProps) {
                     autoComplete="off"
                     placeholder="Type a name or major"
                     value={query}
-                    onChange={(e) => onSearch(e.target.value)}
+                    onChange={(e) => setQuery(e.target.value)}
                 ></input>
                 {
                     query !== "" && (
-                        <button className="clearButton" onClick={() => onSearch("")}>Clear</button>
+                        <button className="clearButton" onClick={() => setQuery("")}>Clear</button>
                     )
                 }
             </div>
         </div>
     )
-}
-
-SearchBar.propTypes = {
-    query: PropTypes.string.isRequired,
-    onSearch: PropTypes.func.isRequired
 }

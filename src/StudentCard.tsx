@@ -1,7 +1,8 @@
 import PropTypes from "prop-types"
-import { useState } from "react"
+import { useContext, useState } from "react"
 import CourseTag from "./CourseTag.tsx"
 import StatBadge from "./StatBadge.tsx"
+import { StudentContext } from "./StudentContext.tsx"
 
 interface studentCardProps {
     id: string,
@@ -9,9 +10,7 @@ interface studentCardProps {
     avatar: string,
     major: string,
     gpa: number,
-    courses: string[],
-    startFavorite: boolean,
-    onToggleFavorite: (id: string) => void
+    courses: string[]
 }
 
 // the real color values are in index.css
@@ -23,15 +22,12 @@ function getColor(courseName: string) {
     return tagColors[number % tagColors.length]
 }
 
-export default function StudentCard({ id, name, avatar, major, gpa, courses, startFavorite, onToggleFavorite }: studentCardProps) {
+export default function StudentCard({ id, name, avatar, major, gpa, courses }: studentCardProps) {
 
-    let [isFavorite, setIsFavorite] = useState<boolean>(startFavorite)
+    const { favorites, toggleFavorite, removeStudent } = useContext(StudentContext)
+    let [asking, setAsking] = useState<boolean>(false)
 
-    // change this card, then tell Home so the header can count
-    function clickFavorite() {
-        setIsFavorite(!isFavorite)
-        onToggleFavorite(id)
-    }
+    const isFavorite = favorites.includes(id)
 
     return (
         <article className="studentCard">
@@ -61,19 +57,32 @@ export default function StudentCard({ id, name, avatar, major, gpa, courses, sta
                 }
             </div>
 
-            <div className="actions">
-                <button
-                    className={isFavorite ? "button favorite on" : "button favorite"}
-                    aria-pressed={isFavorite}
-                    aria-label={isFavorite ? `Favorite: ${name}` : `Add to favorites: ${name}`}
-                    onClick={clickFavorite}
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17.1l-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z"></path>
-                    </svg>
-                    {isFavorite ? "Favorite" : "Add to favorites"}
-                </button>
-            </div>
+            {
+                (asking) ? (
+                    <div className="confirm" role="alert">
+                        <p>Remove {name} from the list?</p>
+                        <button className="button danger" onClick={() => removeStudent(id)}>Yes, remove</button>
+                        <button className="button" autoFocus onClick={() => setAsking(false)}>No, keep</button>
+                    </div>
+                ) : (
+                    <div className="actions">
+                        <button
+                            className={isFavorite ? "button favorite on" : "button favorite"}
+                            aria-pressed={isFavorite}
+                            aria-label={isFavorite ? `Favorite: ${name}` : `Add to favorites: ${name}`}
+                            onClick={() => toggleFavorite(id)}
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17.1l-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z"></path>
+                            </svg>
+                            {isFavorite ? "Favorite" : "Add to favorites"}
+                        </button>
+                        <button className="button quiet" aria-label={`Remove: ${name}`} onClick={() => setAsking(true)}>
+                            Remove
+                        </button>
+                    </div>
+                )
+            }
         </article>
     )
 }
@@ -84,7 +93,5 @@ StudentCard.propTypes = {
     avatar: PropTypes.string.isRequired,
     major: PropTypes.string.isRequired,
     gpa: PropTypes.number.isRequired,
-    courses: PropTypes.arrayOf(PropTypes.string).isRequired,
-    startFavorite: PropTypes.bool.isRequired,
-    onToggleFavorite: PropTypes.func.isRequired
+    courses: PropTypes.arrayOf(PropTypes.string).isRequired
 }

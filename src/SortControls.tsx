@@ -1,9 +1,5 @@
-import PropTypes from "prop-types"
-
-interface sortControlsProps {
-    sortBy: string,
-    onSort: (sortBy: string) => void
-}
+import { useContext } from "react"
+import { StudentContext } from "./StudentContext.tsx"
 
 type sortOption = {
     value: string,
@@ -16,7 +12,10 @@ const options: sortOption[] = [
     { value: "gpa", text: "Highest GPA" }
 ]
 
-export default function SortControls({ sortBy, onSort }: sortControlsProps) {
+export default function SortControls() {
+
+    const { sortBy, setSortBy } = useContext(StudentContext)
+
     return (
         <div className="sortControls" role="group" aria-labelledby="sortLabel">
             <span id="sortLabel" className="label">Sort by</span>
@@ -27,7 +26,7 @@ export default function SortControls({ sortBy, onSort }: sortControlsProps) {
                             key={o.value}
                             className={sortBy === o.value ? "sortButton on" : "sortButton"}
                             aria-pressed={sortBy === o.value}
-                            onClick={() => onSort(o.value)}
+                            onClick={() => setSortBy(o.value)}
                         >
                             {o.text}
                         </button>
@@ -36,9 +35,4 @@ export default function SortControls({ sortBy, onSort }: sortControlsProps) {
             </div>
         </div>
     )
-}
-
-SortControls.propTypes = {
-    sortBy: PropTypes.string.isRequired,
-    onSort: PropTypes.func.isRequired
 }
